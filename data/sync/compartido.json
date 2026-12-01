@@ -23847,5 +23847,32 @@
       "ux",
       "logout"
     ]
+  },
+  {
+    "id": 920,
+    "titulo": "[GameIVP] npm update no sube una dependencia transitiva vulnerable (minimatch 11.0.5) aunque el rango lo permite",
+    "problema": "osv-scanner en el pre-push: minimatch 11.0.5 (GHSA-cf2h-pxjq-68xw y otras), arreglado en 11.0.8. npm update minimatch / glob no cambia nada: node_modules/minimatch sigue en 11.0.5 aunque glob pide ^11.0.5 y existe 11.0.10.",
+    "solucion": "Causa: npm conserva la versión fijada en package-lock.json cuando ya satisface el rango, y un override viejo (js-beautify > editorconfig > minimatch ^11.0.1) la reutilizaba. Arreglo: subir el override a ^11.0.10 en package.json, borrar solo la entrada packages[\"node_modules/minimatch\"] del lockfile (node -e con JSON) y npm install: resuelve 11.0.10. Comprobar con osv-scanner scan --lockfile package-lock.json, vitest y vite build. Para terser, ws y websocket-driver bastó npm update.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-01 18:47:27",
+    "actualizada_en": "2026-12-01 18:47:27",
+    "hash": "ca73166b9cd62b60f891ed7e",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "osv-scanner",
+      "npm",
+      "gameivp",
+      "lockfile",
+      "overrides"
+    ]
   }
 ]
