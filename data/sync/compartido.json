@@ -23554,5 +23554,31 @@
       "errores",
       "identity"
     ]
+  },
+  {
+    "id": 909,
+    "titulo": "[GameIVP] pre-push rechaza por vulnerabilidades en dependencias de desarrollo (osv-scanner)",
+    "problema": "git push rechazado: «Hay dependencias con vulnerabilidades conocidas» (osv-scanner sobre package-lock.json): cross-spawn 7.0.6 (GHSA-ghv9-86vm-4v8m) y glob 14.0.4 (GHSA-qxr8-q827-836c), ambas dev y transitivas.",
+    "solucion": "Causa: versiones transitivas viejas fijadas en package-lock.json. Arreglo: npm update cross-spawn glob (sube dentro del rango semver: 7.1.2 y 14.0.7), comprobar con osv-scanner scan --lockfile package-lock.json y npx vitest run, commit del lockfile y push. No saltar el hook.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-01 13:25:40",
+    "actualizada_en": "2026-12-01 13:25:40",
+    "hash": "8fa8a999313f9dad48fef4dd",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "osv-scanner",
+      "pre-push",
+      "npm",
+      "gameivp"
+    ]
   }
 ]
