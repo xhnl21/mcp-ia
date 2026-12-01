@@ -23954,5 +23954,31 @@
       "overrides",
       "tar"
     ]
+  },
+  {
+    "id": 924,
+    "titulo": "[GameIVP] vitest falla a veces: una prueba escribe en src/ mientras otra lo recorre (ENOENT)",
+    "problema": "tipado.spec.ts > ninguna promesa se lanza con void falla 1 de cada ~7 corridas: Error ENOENT open src/game/tmp-prueba-XXXX/Exento.ts. Al repetir pasa.",
+    "solucion": "Causa: checkArchivosConPrueba.spec.ts creaba src/game/tmp-prueba-* (mkdtemp) y lo borraba; tipado.spec.ts, en paralelo, listaba src/ y leía un archivo ya borrado. Arreglo: la prueba arma un repositorio aparte en os.tmpdir() (git init, src/game/*.ts) y corre el script con cwd ahí (el script hace cd a la raíz de su git) y la ruta absoluta del script. 15 de 15 corridas sin fallos (antes 2 de 15). Regla: una prueba nunca escribe en src/ ni en carpetas que otras pruebas recorren.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-01 20:04:07",
+    "actualizada_en": "2026-12-01 20:04:07",
+    "hash": "50c4d334bdb1e092591d8001",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "flaky",
+      "vitest",
+      "gameivp",
+      "paralelo"
+    ]
   }
 ]
