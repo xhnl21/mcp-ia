@@ -23874,5 +23874,57 @@
       "lockfile",
       "overrides"
     ]
+  },
+  {
+    "id": 921,
+    "titulo": "[zas] «Volver a generar Zas!» quedaba pegado a la tarjeta del QR en Cobro Activo",
+    "problema": "En Cobro Activo con el QR expirado (iPhone 16e, 844 px de alto, con los datos de pago móvil), el botón «Volver a generar Zas!» quedaba pegado al borde inferior de la tarjeta del QR, que se veía cortada contra el botón.",
+    "solucion": "Causa: en lib/presentation/screens/collection/views/collection_active_view.dart, el `Padding` del `bottomNavigationBar` tenía `vertical: size.height * 0` (el valor anterior estaba comentado). Cuando el contenido es más alto que la pantalla, el `SingleChildScrollView` llega hasta la barra inferior sin ningún espacio.\n\nArreglo: `EdgeInsets.fromLTRB(w * 0.05, h * 0.0125, w * 0.05, 0)`, con espacio solo arriba.\n\nPrueba en collection_views_test.dart: pantalla de 800×600 (baja, para que el contenido se desplace), comprueba que `getTopLeft(btn_regenerate_qr).dy - getBottomLeft(SingleChildScrollView).dy > 0`. Sin el arreglo da 0.\n\nTrampa: con 844 de alto el contenido entra centrado y la prueba pasa aunque el error siga. Además, a 390 de ancho la fuente Ahem de las pruebas desborda los textos.",
+    "categorias_id": 3,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-01 19:10:05",
+    "actualizada_en": "2026-12-01 19:10:05",
+    "hash": "8c714a46ae517ebe01883104",
+    "reemplaza": "",
+    "categoria": "widgets",
+    "tags": [
+      "flutter",
+      "zas",
+      "cobro",
+      "layout",
+      "bottomnavigationbar"
+    ]
+  },
+  {
+    "id": 922,
+    "titulo": "[GameIVP] Stitch: una pantalla pedida «no aparece» porque reescribió el título (acentos, otro orden)",
+    "problema": "Tras un timeout de generate_screen_from_text, buscar la pantalla en list_screens por las primeras palabras del pedido no la encontraba durante horas (Jesuit Block of Cordoba, Citadelle Laferriere…), aunque ya estaba hecha.",
+    "solucion": "Causa: Stitch reescribe el prompt y el título («Córdoba», «Laferrière», otra redacción). Arreglo (tools/pixel/monumentos_stitch.py): normalizar sin acentos ni mayúsculas (unicodedata NFKD) y considerar que la pantalla es de la hoja si contiene al menos 3 de las 9 descripciones cortas. Además: varios generate en paralelo sí se encolan y llegan en 10-60 min; no reintentar.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-01 19:41:07",
+    "actualizada_en": "2026-12-01 19:41:07",
+    "hash": "2712d865fa49ee18c90c18a3",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "mcp",
+      "gameivp",
+      "stitch"
+    ]
   }
 ]
