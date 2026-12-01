@@ -23926,5 +23926,33 @@
       "gameivp",
       "stitch"
     ]
+  },
+  {
+    "id": 923,
+    "titulo": "[GameIVP] osv-scanner: tar 7.5.22 (GHSA-25mm-r35j-6hgm) de @capacitor/cli, arreglo solo en tar 8",
+    "problema": "pre-push rechazado por osv-scanner: tar 7.5.22 (dev), fixed 8.0.0. Lo trae @capacitor/cli 7.6.10 con tar ^7.5.3 (también la 9 de Capacitor pide ^7), así que npm update no sirve.",
+    "solucion": "La vulnerabilidad es de la extracción síncrona por streams; Capacitor solo usa await tar.extract({ file, cwd }) (util/template.js y spm.js), que la 8 conserva. Arreglo: override en package.json \"@capacitor/cli\": { \"tar\": \"^8.0.4\" }, npm install, osv-scanner sin hallazgos. Comprobado extrayendo un .tgz de prueba con el tar que resuelve @capacitor/cli y npx cap --version.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-01 19:52:51",
+    "actualizada_en": "2026-12-01 19:52:51",
+    "hash": "ab3d8aae22bce0b9ec84f640",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "osv-scanner",
+      "npm",
+      "gameivp",
+      "capacitor",
+      "overrides",
+      "tar"
+    ]
   }
 ]
