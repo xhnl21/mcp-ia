@@ -25207,5 +25207,32 @@
       "auth",
       "ui"
     ]
+  },
+  {
+    "id": 971,
+    "titulo": "[GameIVP] Pipeline pixel art estilo Astro (arte-furion), refuerzo de contorno para auditor y filtrado NEAREST",
+    "problema": "Al reemplazar sprites 3D/vectoriales en public/assets/tierra/ por pixel art 16-bit estilo Astro y recortar fondo croma magenta (#FF00FF), algunos sprites escalados con NEAREST a 228 px quedaban con 2 px de contorno oscuro (grosor 0.9 %), fallando el umbral MIN_GROSOR=1.0 % de tools/arte/auditar_arte.py en el hook pre-commit, y Phaser/CSS suavizaban los píxeles al escalarlos.",
+    "solucion": "Crear la skill .agents/skills/arte-furion/SKILL.md y el script tools/arte/procesar_pixel_art.py que respalda automáticamente en trash/, elimina el fondo croma (flood-fill + huecos + despill hacia #1a1828), escala con NEAREST y, si auditar_arte.medir() reporta contorno fino, aplica reforzar_contorno_1px() (+1 px exterior #1a1828) hasta superar >= 1.0 %. Activar Phaser.Textures.FilterMode.NEAREST en CombateTierraScene.ts e image-rendering: pixelated en PanelDialogoTierra.css. Commitear cambios de ancho intencionales con PERMITIR_TAMANO=1. Verificado con tests/unit/artePixel.spec.ts y auditar_arte.py (8/8 ok).",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-04 20:08:21",
+    "actualizada_en": "2026-12-04 20:08:21",
+    "hash": "31e4c44d0b83d2d4bd60fede",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "hooks",
+      "gameivp",
+      "phaser",
+      "arte",
+      "pixel-art"
+    ]
   }
 ]
