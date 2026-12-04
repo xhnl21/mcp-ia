@@ -25154,5 +25154,58 @@
       "eslint9",
       "flat-config"
     ]
+  },
+  {
+    "id": 969,
+    "titulo": "[zas] DeviceAssignBottomSheet no mostraba confirmError ni explicaba el 403 al asignar Cajita sin acceso",
+    "problema": "En Usuarios y permisos, al asignar una Cajita a la que el usuario no tiene acceso, POST /users/link-device responde 403 («el usuario no tiene acceso a este dispositivo»), pero la hoja DeviceAssignBottomSheet no mostraba ningún aviso ni explicaba que el usuario debe agregarse primero a un grupo de Cajitas.",
+    "solucion": "Dos causas: 1) DeviceAssignBottomSheet (lib/presentation/screens/users/device_assign_bottom_sheet.dart) no pasaba confirmError: assignState.error a AssignDeviceSheetLayout, por lo que cualquier error de asignación se tragaba en silencio. 2) linkDeviceBackendMessage (lib/application/usecases/users/link_device_errors.dart) solo trataba conflict_link_device (409) y no 403 / «no tiene acceso a este dispositivo». Se pasó confirmError: assignState.error y se añadió el manejo de 403 con deviceAccessDeniedMessage explicando que primero debe agregarse al usuario a su grupo de Cajitas.",
+    "categorias_id": 3,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-04 18:55:43",
+    "actualizada_en": "2026-12-04 18:55:43",
+    "hash": "d0bf5ac75b581d032be29085",
+    "reemplaza": "",
+    "categoria": "widgets",
+    "tags": [
+      "flutter",
+      "zas",
+      "403",
+      "users",
+      "device_assign"
+    ]
+  },
+  {
+    "id": 970,
+    "titulo": "[zas] RecoveryOtpView mostraba el título «Registro» en lugar de «Recuperar contraseña»",
+    "problema": "En el flujo de recuperación de contraseña («¿Olvidaste tu contraseña?»), la pantalla del código OTP (lib/presentation/screens/auth/views/recovery_otp_view.dart) mostraba «Registro» en el AppBar en lugar de un título de recuperación.",
+    "solucion": "Cambiar el título del AppBar en lib/presentation/screens/auth/views/recovery_otp_view.dart de 'Registro' a 'Recuperar contraseña' y cubrirlo con prueba de widget en test/presentation/screens/auth/views/recovery_otp_view_test.dart.",
+    "categorias_id": 3,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-04 18:55:43",
+    "actualizada_en": "2026-12-04 18:55:43",
+    "hash": "22d61580db2910deb69effd1",
+    "reemplaza": "",
+    "categoria": "widgets",
+    "tags": [
+      "flutter",
+      "zas",
+      "auth",
+      "ui"
+    ]
   }
 ]
