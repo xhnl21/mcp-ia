@@ -25481,5 +25481,32 @@
       "logging",
       "diagnostico"
     ]
+  },
+  {
+    "id": 981,
+    "titulo": "[GameIVP] e2e de audio falla: sound.sounds cuenta sonidos ya destruidos (pendingRemove)",
+    "problema": "tests/e2e/specs/cuerpo.cy.ts «audio: cambiar de mundo no acumula sonidos»: expected 10 to be at most 7 («tres mundos más y los mismos sonidos»). Parece una fuga: justo después de scene.restart hay dos copias de cada música (battlestars, gameover, musica1, musicaCueva, musicaJefe).",
+    "solucion": "Causa: no hay fuga. Phaser no saca al instante de SoundManager.sounds un sonido destruido: BaseSound.destroy lo marca pendingRemove y el gestor lo quita en su siguiente update. La prueba contaba justo después del restart, con los del mundo anterior todavía en la lista; con 1,5 s de espera la cuenta vuelve a 5. Arreglo en la prueba: contar sounds.filter(x => !x.pendingRemove). Se verificó que sigue fallando si se quita AudioManager.destruir() del SHUTDOWN de PlayScene (fuga real).",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-07 16:13:42",
+    "actualizada_en": "2026-12-07 16:13:42",
+    "hash": "6822c7f2df68b96131bec7e2",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "audio",
+      "gameivp",
+      "phaser",
+      "cypress",
+      "e2e"
+    ]
   }
 ]
