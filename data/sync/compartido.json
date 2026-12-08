@@ -25800,5 +25800,59 @@
       "vue",
       "modal"
     ]
+  },
+  {
+    "id": 993,
+    "titulo": "[GameIVP] Actualización por App Distribution obliga a desinstalar y se pierden las partidas locales (firma distinta)",
+    "problema": "Tras publicar una versión nueva (APK debug) los verificadores no podían instalarla encima: la desinstalaban y se perdían localStorage y la sesión anónima de Firebase (aparece un uid anónimo nuevo vacío en Firestore justo antes del reporte).",
+    "solucion": "Causa probable: la APK se firmó con otra clave (cada máquina tiene su ~/.android/debug.keystore; release vs debug también difieren). Arreglo en scripts/publicar_app.sh: tras compilar, `apksigner verify --print-certs` y comparar el SHA-256 con android/firma_publicada_<tipo>.sha256 (en git); si difiere, abortar salvo PERMITIR_FIRMA_NUEVA=1. Mitigación: los datos estaban en Firestore (usuarios/<uid>); con Recuperar en este teléfono vuelven.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-08 12:23:11",
+    "actualizada_en": "2026-12-08 12:23:11",
+    "hash": "1ad7e6dbfe4bbb1cc8cdda12",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "android",
+      "firma",
+      "gameivp",
+      "firebase-app-distribution",
+      "perdida-de-datos"
+    ]
+  },
+  {
+    "id": 994,
+    "titulo": "[GameIVP] Probar firestore.rules con el código real en el emulador: auth no arranca, network-request-failed y ERESOLVE",
+    "problema": "Al montar pruebas de reglas con emulators:exec + vitest: (1) «auth: Not starting the auth emulator, make sure you have run firebase init» y FIREBASE_AUTH_EMULATOR_HOST vacío; (2) signInAnonymously → auth/network-request-failed en vitest con jsdom; (3) npm i -D @firebase/rules-unit-testing → ERESOLVE (pide firebase ^13 con firebase 11); (4) window is not defined al importar código del juego en entorno node.",
+    "solucion": "(1) firebase.json necesita la sección emulators: {auth:{port:9099}, firestore:{port:8080}, ui:{enabled:false}, singleProjectMode:true}. (2) Usar environment 'node' (Auth necesita el fetch de node) y un setupFile que defina globalThis.window y un localStorage en memoria. (3) Instalar la versión que acepta la del SDK: @firebase/rules-unit-testing@^4 para firebase 11. (4) El proveedor real recibe una opción emulador {proyecto:'demo-…', firestore:{host,puerto}, auth:url} que llama connectAuthEmulator/connectFirestoreEmulator y no inicia App Check. Java 21+ para el emulador. Config aparte (vitest.reglas.config.ts, include *.reglas.ts) para que `vitest run` normal no las corra. Implementación: scripts/probar_reglas.sh y tests/reglas/firestore.reglas.ts.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-08 12:50:42",
+    "actualizada_en": "2026-12-08 12:50:42",
+    "hash": "05a4b3d1a8ff7d7be0e840b1",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "emulador",
+      "firebase",
+      "vitest",
+      "gameivp",
+      "firestore"
+    ]
   }
 ]
