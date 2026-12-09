@@ -26602,10 +26602,10 @@
     "fuente": "manual",
     "lenguaje": "dart",
     "framework": "flutter",
-    "veces_usada": 0,
+    "veces_usada": 1,
     "veces_buscada": 0,
-    "veces_resuelta": 0,
-    "last_used": null,
+    "veces_resuelta": 1,
+    "last_used": "2026-12-09 14:37:26",
     "creada_en": "2026-12-09 13:46:42",
     "actualizada_en": "2026-12-09 13:46:42",
     "hash": "bb3e33453dfe1725d9ac5041",
@@ -26643,6 +26643,31 @@
       "flux",
       "generador-local",
       "prompt"
+    ]
+  },
+  {
+    "id": 1023,
+    "titulo": "[GameIVP] TypeError reading 'espiritu' en casaTierra.spec al pedir rangoEn en un grupo de prueba",
+    "problema": "Al agregar a motivoParte una regla con rangoEn(g, 'astro', escuela), las pruebas de casaTierra.spec fallaron con TypeError: Cannot read properties of undefined (reading 'espiritu'/'astrologia').",
+    "solucion": "Causa: el ayudante artesano() del test armaba g.escuelas.astro sin el campo rango (solo habilidades), y rangoEn hace g.escuelas[m]?.rango[e] sin ?. en rango. En el juego real estadoEscuelas siempre crea rango. Arreglo: en el fixture, g.escuelas.astro = { rango: {}, ...g.escuelas.astro, habilidades: [...] }.",
+    "categorias_id": 10,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-09 14:37:26",
+    "actualizada_en": "2026-12-09 14:37:26",
+    "hash": "d2497b6c01b79e65a4227aa8",
+    "reemplaza": "",
+    "categoria": "testing",
+    "tags": [
+      "vitest",
+      "gameivp",
+      "fixture"
     ]
   }
 ]
