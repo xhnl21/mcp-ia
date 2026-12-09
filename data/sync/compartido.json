@@ -26719,5 +26719,57 @@
       "phaser",
       "combate"
     ]
+  },
+  {
+    "id": 1026,
+    "titulo": "[zas] Tutorial de Inicio arranca solo con el último paso («Finalizar») tras instalar e iniciar sesión",
+    "problema": "Después de borrar la app, instalarla e iniciar sesión, el tutorial de Inicio (dashboard) mostraba directamente el globo «Secciones» (barra inferior) con solo el botón «Finalizar». Los demás pasos (acciones, métricas, tasa, historial) no aparecían.",
+    "solucion": "Causa: en DashboardScreen la barra inferior (paso 'menu_inferior') se dibuja enseguida, pero el contenido aparece recién cuando llegan los datos del DashboardBloc. TutorialScope espera 4 s sin pasos nuevos y arranca con los destinos dibujados. En el primer inicio de sesión, sin caché, el contenido tardaba más y el recorrido arrancaba con un solo paso. Arreglo en lib/presentation/widgets/tutorial/tutorial_scope.dart: guardar los pasos del recorrido en curso (_running) y si el usuario tocó un botón (_touched). En _onTargetBuilt, si llega un paso que no estaba y el usuario aún no tocó el globo, se hace _view.dismiss(), _started = false y _scheduleStart(), y el recorrido vuelve a empezar con todos. Además, en TutorialTarget, didUpdateWidget libera el paso anterior si Flutter reutiliza el estado para otro stepId (una lista que inserta un elemento antes): si no, el paso quedaba reservado por el dueño viejo y no se dibujaba. Pruebas: «si el contenido llega tarde, vuelve a empezar con todos» y «si el usuario ya tocó el globo, no lo reinicia» en test/presentation/widgets/tutorial/tutorial_scope_rebuild_test.dart.",
+    "categorias_id": 3,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-09 15:32:22",
+    "actualizada_en": "2026-12-09 15:32:22",
+    "hash": "dfbaf1f4e54d14a75b2e02c5",
+    "reemplaza": "",
+    "categoria": "widgets",
+    "tags": [
+      "flutter",
+      "zas",
+      "showcaseview",
+      "tutorial"
+    ]
+  },
+  {
+    "id": 1027,
+    "titulo": "[GameIVP] El barco del mapa navega al revés (mira a la izquierda yendo a la derecha)",
+    "problema": "En TierraScene, con el velero nuevo del generador local, al navegar a la derecha el barco seguía mirando a la izquierda y al ir a la izquierda se volteaba.",
+    "solucion": "Causa: update() hacía setFlipX(dx < 0) suponiendo una imagen que mira a la derecha (la lancha vieja); el generador local hace los sprites mirando a la izquierda. Arreglo: vistaBarco(dx, dy) en data/exploracionTierra.ts (voltear si dx > 0; de proa con dy > 0 y de popa con dy < 0, con sus imágenes barco-frente y barco-popa) y orientarBarco() que cambia textura y escala por el alto (ALTO_BARCO). Al cambiar un sprite por uno del generador, revisar hacia dónde mira y los flipX que lo usan.",
+    "categorias_id": 3,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-09 15:39:06",
+    "actualizada_en": "2026-12-09 15:39:06",
+    "hash": "9e1a0839e774a2ccd5eeca6f",
+    "reemplaza": "",
+    "categoria": "widgets",
+    "tags": [
+      "gameivp",
+      "phaser",
+      "sprites",
+      "generador-local"
+    ]
   }
 ]
