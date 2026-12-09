@@ -27060,5 +27060,57 @@
       "zas-principal",
       "facturacion"
     ]
+  },
+  {
+    "id": 1039,
+    "titulo": "[zas-principal] Selectores de bancos y prefijos vacíos en facturación por ZAS_API_KEY 401 en data-form",
+    "problema": "En zas-principal, los selectores de bancos y códigos de teléfono (-- / Selecciona el banco) en Débito Inmediato y Registrar Pago de suscripción salían vacíos porque GET /dashboard/api/ops/banks-catalog fallaba con 502 tras recibir 401 Unauthorized desde GET https://api.somoszas.com/api/v1/data-form.",
+    "solucion": "Causa: 1) ZAS_API_KEY en .env tenía una clave antigua/equivocada, mientras que GET /api/v1/data-form requiere la NOTIFICATION_API_KEY vigente (distinta de X_API_KEY usada en auth/refresh); 2) operations.js solo intentaba poblar los selects si catRes.ok && catRes.data.success, dejando vacíos incluso los códigos de teléfono por defecto y sin reintentar al abrir el modal. Arreglo: 1) Configurar ZAS_API_KEY (NOTIFICATION_API_KEY) y ZAS_X_API_KEY (X_API_KEY) en .env y soporte en config/services.php; 2) ampliar timeout de ZasApiService::getDataForm a 15s; 3) en resources/js/operations.js extraer applyCatalogData() y ensureBillingCatalogLoaded() para reintentar al abrir el modal de Débito Inmediato o Registrar pago y mantener prefijos telefónicos/documentos por defecto.",
+    "categorias_id": 6,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-09 20:33:39",
+    "actualizada_en": "2026-12-09 20:33:39",
+    "hash": "6ef5fab5743dcfc6f9f1e1f2",
+    "reemplaza": "",
+    "categoria": "red",
+    "tags": [
+      "billing",
+      "data-form",
+      "laravel",
+      "zas-principal"
+    ]
+  },
+  {
+    "id": 1040,
+    "titulo": "[GameIVP] Las criaturas calmadas hablando no quedan en el bestiario",
+    "problema": "Una misión de amigo que pide encontrar una leyenda (objetivo leyenda: busca la clave especie: en g.bestiario) no se cumplía si la criatura se calmaba con Hablar en vez de vencerla.",
+    "solucion": "Causa: cobrarFinal (src/game/data/textosCombate.ts) anotaba en el bestiario solo a los enemigos con vida <= 0. Arreglo: anotarVencidos(g, c.enemigos.flatMap(e => ((e.vida <= 0 || e.calmado) && e.animal ? [e.animal] : []))). Prueba en tests/unit/amigosTierra.spec.ts.",
+    "categorias_id": 4,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-09 20:40:02",
+    "actualizada_en": "2026-12-09 20:40:02",
+    "hash": "1fbc507b18a4a0c35c8144b3",
+    "reemplaza": "",
+    "categoria": "estado",
+    "tags": [
+      "gameivp",
+      "typescript",
+      "combate",
+      "bestiario"
+    ]
   }
 ]
