@@ -27112,5 +27112,31 @@
       "combate",
       "bestiario"
     ]
+  },
+  {
+    "id": 1041,
+    "titulo": "[GameIVP] Un diálogo de misión secundaria tapa el de la historia y rompe la prueba de Cypress",
+    "problema": "combateTierra.cy.ts «la historia…»: Timed out … expected <div.pd-fondo> to contain La montaña, y luego expected <strong.pd-quien> to contain Dra. Ruiz. Al pisar un pueblo se abría el diálogo de amigos o favores antes que el de la historia o los caciques, que se saltan si hay otro diálogo abierto.",
+    "solucion": "Causa: TierraScene.contarPaso llamaba a revisarAmigos() (que abre un diálogo) antes de revisarRaigales y la historia; además, el favor del vecino abría un diálogo modal. Arreglo: this.time.delayedCall(0, () => this.revisarAmigos()) para revisar al final del paso (si hay un diálogo abierto, espera al siguiente paso) y la oferta del vecino como aviso (game.events.emit(aviso)), no como diálogo.",
+    "categorias_id": 4,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-09 21:16:51",
+    "actualizada_en": "2026-12-09 21:16:51",
+    "hash": "abb3c62869c1b118dce98fb5",
+    "reemplaza": "",
+    "categoria": "estado",
+    "tags": [
+      "gameivp",
+      "phaser",
+      "cypress",
+      "dialogos"
+    ]
   }
 ]
