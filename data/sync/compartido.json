@@ -26771,5 +26771,31 @@
       "sprites",
       "generador-local"
     ]
+  },
+  {
+    "id": 1028,
+    "titulo": "[GameIVP] Combate: los jefes y enemigos le dan la espalda al grupo",
+    "problema": "En CombateTierraScene el jefe de la mazmorra (jefe-mono-rey) y muchos enemigos y animales miran a la izquierda, de espaldas al grupo, que está a la derecha.",
+    "solucion": "Causa: el combate dibuja cada imagen tal cual, sin voltear, y las imágenes vienen de herramientas distintas: el generador local las hace mirando a la izquierda (animales y leyendas) y otras miran a la derecha o de frente. Arreglo: MIRAN_A_LA_IZQUIERDA en data/combateTierra.ts (las de assets/tierra/combate revisadas una por una con hojas de contacto) y voltearEnCombate(c): enemigo y (animal-* o en la lista) -> setFlipX(true) en ponerFigura; las poses comparten el volteo del sprite. Prueba: cada nombre de la lista tiene su archivo; e2e: el jefe de la mazmorra con flipX. Al agregar enemigos nuevos, revisar hacia dónde miran y sumarlos a la lista.",
+    "categorias_id": 3,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-09 17:37:47",
+    "actualizada_en": "2026-12-09 17:37:47",
+    "hash": "a050ae8c381d3ba9145b34ca",
+    "reemplaza": "",
+    "categoria": "widgets",
+    "tags": [
+      "gameivp",
+      "phaser",
+      "sprites",
+      "combate"
+    ]
   }
 ]
