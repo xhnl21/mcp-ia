@@ -26618,5 +26618,31 @@
       "generador-local",
       "croma"
     ]
+  },
+  {
+    "id": 1022,
+    "titulo": "[GameIVP] Generador local: el objeto sale con una persona delante o de pie en vez de colgado",
+    "problema": "Con FLUX.2 klein (generar_animales.py, serie terreno) la ventana gótica salió con un personaje delante y la lámpara de Murano salió como jarrón de pie. El auditor la dio por buena.",
+    "solucion": "Causa: la plantilla del prompt habla de sprite de personaje (Full body in side view, Single standalone character) y el modelo mete una figura o pone el objeto en el suelo. Arreglo: en la descripción del objeto agregar \"only the window, no person, nobody, empty\" y, para lo colgante, \"hanging ceiling chandelier ... a short gold chain at the top ... wider than tall, nothing on the floor\". Mover las imágenes malas a trash/ y regenerar solo esos ids. Revisar siempre la hoja de contactos: el auditor no detecta el contenido equivocado.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-09 14:05:48",
+    "actualizada_en": "2026-12-09 14:05:48",
+    "hash": "cfae59f6ec8ad6c25f680158",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "gameivp",
+      "flux",
+      "generador-local",
+      "prompt"
+    ]
   }
 ]
