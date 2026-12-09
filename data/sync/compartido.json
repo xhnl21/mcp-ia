@@ -21519,7 +21519,7 @@
     "id": 832,
     "titulo": "[zas] Nueva venta: cambiar de Bs a $ conserva el número escrito (decisión del 07/12/2026, reemplaza la conversión)",
     "problema": "En Nueva venta, al tocar el selector de moneda (Bs ↔ $), ¿qué pasa con el número escrito? Con la conversión (QA 8393430): 1 Bs con tasa 936,35 pasaba a $0,00 (menos de un centavo) y el equivalente a Bs. 0,00, y el usuario perdía su monto.",
-    "solucion": "Decisión del producto (07/12/2026): el número escrito se conserva y solo cambia la moneda: 1 Bs → $1,00 con equivalente Bs. 936,35. HomeCubit.selectCurrency(showBs) solo emite showEquivalentBs y currencySelectedByUser (lib/presentation/cubits/home/home_cubit.dart). Se quitó la conversión con la tasa y la memoria {typed, converted} que tenía la versión anterior (commit 979b74ea, QA 8393430: «Bs 932 con tasa 932 debe mostrar $1»), que redondeaba a 0 los montos menores de un centavo. Moneda inicial: Bs. salvo que el comercio tenga show_equivalent_bs = false. Si la opción falta o viene vacía se toma true en UserSessionManager.parseConfiguration, CurrencyConfigHandler.initializeFromLogin, syncHomeCubitBankRate (logout_helper), HomeState (por defecto) y HomeCubit.fromJson. La elección del usuario con el selector se sigue recordando. Pruebas: home_cubit_data_test ('sin configuración … arranca en Bs', 'selectCurrency conserva el número escrito') y user_session_manager_test ('sin la opción show_equivalent_bs …'). Si QA vuelve a pedir la conversión, es un cambio de criterio, no un bug.",
+    "solucion": "Criterio vigente (09/12/2026, pedido por el usuario): HomeCubit.selectCurrency CONVIERTE el monto escrito con la tasa del día. Con tasa 937,35: Bs. 937,35 → $1 ≈ Bs. 937,35, y $1 → Bs. 937,35. Antes, Bs. 937,35 pasaba a $937,35 ≈ Bs. 878.625,02. Si el usuario vuelve a la moneda anterior sin editar, recupera el número que escribió (_lastConversion: 1 Bs → $0 → 1 Bs). Una operación a medias se resuelve antes de convertir. Historial: 24/11 se hizo convertir (979b74ea); 07/12 se volvió a conservar el número porque «1 Bs pasaba a $0,00» (fe62f0b6, QA 8393430); 09/12 se restauró la conversión. Pruebas: test/presentation/cubits/home/home_cubit_data_test.dart («selectCurrency convierte el monto escrito con la tasa», «volver sin editar recupera el monto escrito», «$1 pasa a Bs. 937,35»). Comprobado en el emulador Android.",
     "categorias_id": 4,
     "url": null,
     "fuente": "manual",
@@ -21530,9 +21530,9 @@
     "veces_resuelta": 0,
     "last_used": null,
     "creada_en": "2026-11-24 20:50:09",
-    "actualizada_en": "2026-12-07 17:25:27",
-    "hash": "c63f15e55ff059a731d72412",
-    "reemplaza": "297859415774ac4bc84f1eaf 8e03bf541ab1f9ec6c25c381",
+    "actualizada_en": "2026-12-09 15:13:29",
+    "hash": "13174533ca7ede36ea572bc3",
+    "reemplaza": "297859415774ac4bc84f1eaf 8e03bf541ab1f9ec6c25c381 c63f15e55ff059a731d72412",
     "categoria": "estado",
     "tags": [
       "flutter",
@@ -26668,6 +26668,56 @@
       "vitest",
       "gameivp",
       "fixture"
+    ]
+  },
+  {
+    "id": 1024,
+    "titulo": "[GameIVP] Combate: la barra de vida del enemigo no baja con los golpes y sigue visible al vencerlo",
+    "problema": "En CombateTierraScene, al golpear a un enemigo sale el número de daño pero su barra roja sobre la cabeza queda llena; al ganar, las barras siguen en pantalla aunque los enemigos desaparecieron.",
+    "solucion": "Causa: barraEnemigo() creaba el rectángulo de relleno una sola vez y nada lo actualizaba; caer() escondía el sprite y la sombra pero no las partes de la barra. Arreglo: pintarVida(f) que hace tween de relleno.scaleX a vida/vidaMax (origin 0,0.5) y, si vida<=0, alpha 0 a nombre, fondo y relleno; se llama desde flotar(), que acompaña a cada golpe o cura. La barra nace con la escala de la vida inicial. Prueba e2e: tras la victoria, relleno.scaleX === 0 y partes con alpha 0.",
+    "categorias_id": 3,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-09 15:21:00",
+    "actualizada_en": "2026-12-09 15:21:00",
+    "hash": "4fc3f2eddb8ba42497431a4d",
+    "reemplaza": "",
+    "categoria": "widgets",
+    "tags": [
+      "gameivp",
+      "phaser",
+      "combate"
+    ]
+  },
+  {
+    "id": 1025,
+    "titulo": "[GameIVP] Combate: los personajes parecen lejos de los enemigos (a otra altura del paisaje)",
+    "problema": "En CombateTierraScene el grupo aparecía más arriba que el jefe o los enemigos (Astro con los pies en 0.42 del alto y el jefe en 0.56), como flotando al fondo del paisaje.",
+    "solucion": "Causa: PUESTOS_GRUPO y PUESTOS_ENEMIGOS tenían los pies a alturas distintas y lejos del piso pintado. Arreglo: los dos con los pies en 0.50/0.52/0.58 del alto (el piso del paisaje, encima del panel que empieza en 0.635), x más cerca del centro (0.36 y 0.64), y con jefe el grupo baja 0.04 para quedar en su línea (jefe en 0.3, 0.56).",
+    "categorias_id": 3,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-09 15:21:00",
+    "actualizada_en": "2026-12-09 15:21:00",
+    "hash": "7fe8a4b6f579bf83204c62dd",
+    "reemplaza": "",
+    "categoria": "widgets",
+    "tags": [
+      "gameivp",
+      "phaser",
+      "combate"
     ]
   }
 ]
