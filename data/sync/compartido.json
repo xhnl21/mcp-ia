@@ -27432,5 +27432,87 @@
       "phaser",
       "cypress"
     ]
+  },
+  {
+    "id": 1053,
+    "titulo": "[zas] PUT /branches/:id reemplaza todos los campos: una prueba pisó el nombre y la dirección de una sucursal real",
+    "problema": "Al probar en TEST el 409 branch_has_active_users_services, se hizo PUT /branches/:id con inactive:true y un cuerpo inventado (name \"Principal\", address \"x\", lat/long fijos), y después se reactivó con los datos devueltos. El nombre, la dirección y las coordenadas originales de la sucursal principal del comercio 311 se perdieron: action_logs solo guarda los PUT de la prueba, no el alta de la sucursal.",
+    "solucion": "Causa: PUT /branches/:id no es parcial; guarda todos los campos del cuerpo. Arreglo para pruebas: antes de un PUT de prueba, leer GET /branches/:id, guardar el objeto completo SIN ocultar (en un archivo temporal) y mandar ese mismo objeto cambiando solo el campo a probar (inactive); al revertir, mandar el original guardado. Mejor aún: probar sobre una sucursal creada por la prueba (POST con inactive:true) y borrarla al final, nunca sobre la principal de un comercio.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-10 19:42:23",
+    "actualizada_en": "2026-12-10 19:42:23",
+    "hash": "49678021e0f414bfe476b13d",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "zas",
+      "pruebas",
+      "api",
+      "branches",
+      "put"
+    ]
+  },
+  {
+    "id": 1054,
+    "titulo": "[GameIVP] Los NPC generados con FLUX salen con proporciones de adulto y no combinan con el héroe chibi",
+    "problema": "Los sprites de quienes atienden en los edificios (InteriorScene) y de los vecinos de la calle (CiudadScene), generados con tools/generador_local/generar_animales.py y el prompt «16-bit RPG town NPC sprite», salían con proporciones realistas (cabeza chica, cuerpo largo). Al lado de Astro, que es cabezón (unas 2 cabezas de alto), a la misma altura en px se veían delgados y lejanos, como de otro juego.",
+    "solucion": "Causa: el prompt no pedía proporciones, y FLUX por defecto dibuja adultos realistas. Arreglo: una constante CHIBI en generar_animales.py («Cute super-deformed chibi proportions like a classic 16-bit RPG hero: about two heads tall, a big round head as large as the whole body, short stubby arms and legs.») que se agrega a los planos 'persona' (de frente) y 'vecino' (de lado, caminando). Antes de la tanda completa, probar con 2 personajes y compararlos con el héroe a la misma altura (recortar el cuadro 0 de astro8.png y escalarlos todos a 54 px ×3). Para regenerar, mover los _comun.png viejos a trash/: el generador se salta los que ya existen («SKIP (ya OK)»).",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-10 20:08:55",
+    "actualizada_en": "2026-12-10 20:08:55",
+    "hash": "9358ebff0eb108a1646e37c4",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "gameivp",
+      "sprites",
+      "pixel-art",
+      "chibi",
+      "flux",
+      "generador-local"
+    ]
+  },
+  {
+    "id": 1055,
+    "titulo": "[GameIVP] Un NPC generado se parece a un personaje con derechos de autor (cinta roja y kimono blanco)",
+    "problema": "Al pedir a FLUX «martial arts trainer man in a white training uniform with a black belt and a red headband, arms crossed» para el entrenador de la escuela, salió un luchador descalzo con kimono blanco y cinta roja, casi idéntico a un personaje famoso de un juego de peleas. El proyecto no admite criaturas ni personajes con derechos de autor.",
+    "solucion": "Causa: la combinación de rasgos icónicos (cinta roja en la frente, kimono blanco, cinturón negro y brazos cruzados) evoca directamente a ese personaje. Arreglo: describir el oficio con rasgos genéricos que no correspondan a ningún personaje conocido, en este caso un entrenador con chándal verde y amarillo, silbato al cuello y una tablilla. Revisar siempre la hoja de contacto en busca de parecidos antes de mostrarla y aplicarla; el dibujo descartado va a trash/.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-10 20:08:55",
+    "actualizada_en": "2026-12-10 20:08:55",
+    "hash": "b787fd0334dab05eb2c093e8",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "gameivp",
+      "sprites",
+      "flux",
+      "derechos-de-autor",
+      "prompts"
+    ]
   }
 ]
