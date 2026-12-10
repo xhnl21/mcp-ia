@@ -27165,5 +27165,31 @@
       "pixel-art",
       "generador-local"
     ]
+  },
+  {
+    "id": 1043,
+    "titulo": "[GameIVP] El lint sube de 97 a 98 avisos sin que el pre-commit lo frene (eslint-disable sin uso en una e2e nueva)",
+    "problema": "npx eslint src tests pasa de 97 a 98 warnings tras un commit, aunque el pre-commit mostró «eslint=0/0». El aviso: «Unused eslint-disable directive (no problems were reported from @typescript-eslint/no-explicit-any)» en la línea 1 de un tests/e2e/specs/*.cy.ts nuevo.",
+    "solucion": "Causa: las e2e copiadas empiezan con /* eslint-disable @typescript-eslint/no-explicit-any */, pero en tests/e2e la regla está apagada, así que la directiva queda sin uso y suma un aviso; el control del pre-commit solo mira los archivos del commit contra su propia línea base, no el total. Arreglo: no poner esa directiva en las e2e nuevas (borrar la línea 1) y contar el total con npx eslint src tests antes de cerrar la tarea.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-10 12:53:40",
+    "actualizada_en": "2026-12-10 12:53:40",
+    "hash": "4cc0c425fa10d1bac7c3f1a7",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "pre-commit",
+      "gameivp",
+      "cypress",
+      "eslint"
+    ]
   }
 ]
