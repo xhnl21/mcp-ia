@@ -27335,10 +27335,10 @@
     "fuente": "manual",
     "lenguaje": "dart",
     "framework": "flutter",
-    "veces_usada": 0,
+    "veces_usada": 1,
     "veces_buscada": 0,
-    "veces_resuelta": 0,
-    "last_used": null,
+    "veces_resuelta": 1,
+    "last_used": "2026-12-10 21:08:03",
     "creada_en": "2026-12-10 18:26:23",
     "actualizada_en": "2026-12-10 18:26:23",
     "hash": "cd3029809f308f56528373ea",
@@ -27513,6 +27513,58 @@
       "flux",
       "derechos-de-autor",
       "prompts"
+    ]
+  },
+  {
+    "id": 1056,
+    "titulo": "[GameIVP] aplicar_animales.py de un grupo pisa dibujos ya ajustados en public/",
+    "problema": "Al correr `aplicar_animales.py terreno` para copiar 4 dibujos nuevos (casona, mansión, fortaleza y castillo), git status mostró modificados otros 4 que ya estaban en el juego (altar-alquimia, altar-ingenieria, laboratorio y mesa en public/assets/tierra/terreno/). Las salidas del generador eran versiones distintas de las que se habían dejado en el juego.",
+    "solucion": "Causa: aplicar_serie copia todo el grupo desde tools/generador_local/salidas/animales/<grupo>/ y no solo lo nuevo; las salidas viejas no siempre coinciden con lo que quedó en public/ (regeneradas con otra semilla o retocadas después). Arreglo: después de aplicar, revisar `git status --short public/...`, restaurar con `git checkout -- <archivo>` lo que no se pidió cambiar y commitear solo los archivos nuevos.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-10 20:35:54",
+    "actualizada_en": "2026-12-10 20:35:54",
+    "hash": "0716f984ee33987853975622",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "git",
+      "gameivp",
+      "sprites",
+      "generador-local"
+    ]
+  },
+  {
+    "id": 1057,
+    "titulo": "[GameIVP] El aviso de construcción de la casa decía «construida» para todo (Altar construida, Castillo construida)",
+    "problema": "En operarCasa (src/game/data/casaTierra.ts), el aviso al construir una parte era `${icono} ${nombre} construida`, que queda mal para los nombres masculinos: «Altar de la Fe construida», «Círculo de poder construida» y, con los escalones nuevos, «Castillo construida».",
+    "solucion": "Causa: un participio fijo en femenino para nombres de los dos géneros. Arreglo: un texto sin concordancia, `${icono} Terminaste: ${nombre}`. Deducir el género por la última letra no sirve («Altar» y «Círculo de poder» no terminan en -o).",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-10 20:35:54",
+    "actualizada_en": "2026-12-10 20:35:54",
+    "hash": "956e0f7ce8d52aa3bf51782b",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "gameivp",
+      "textos",
+      "espanol",
+      "genero"
     ]
   }
 ]
