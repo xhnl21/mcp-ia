@@ -135,7 +135,7 @@
     "lenguaje": "dart",
     "framework": "flutter",
     "veces_usada": 0,
-    "veces_buscada": 2,
+    "veces_buscada": 3,
     "veces_resuelta": 0,
     "last_used": null,
     "creada_en": "2026-08-31 16:05:12",
@@ -4722,7 +4722,7 @@
     "lenguaje": "dart",
     "framework": "flutter",
     "veces_usada": 1,
-    "veces_buscada": 7,
+    "veces_buscada": 8,
     "veces_resuelta": 1,
     "last_used": "2026-10-27 19:16:46",
     "creada_en": "2026-10-27 17:38:36",
@@ -10910,7 +10910,7 @@
     "lenguaje": "dart",
     "framework": "flutter",
     "veces_usada": 0,
-    "veces_buscada": 1,
+    "veces_buscada": 2,
     "veces_resuelta": 0,
     "last_used": null,
     "creada_en": "2026-11-05 20:00:22",
@@ -16522,7 +16522,7 @@
     "lenguaje": "dart",
     "framework": "flutter",
     "veces_usada": 0,
-    "veces_buscada": 0,
+    "veces_buscada": 1,
     "veces_resuelta": 0,
     "last_used": null,
     "creada_en": "2026-11-13 20:40:56",
@@ -20945,7 +20945,7 @@
     "lenguaje": "dart",
     "framework": "flutter",
     "veces_usada": 0,
-    "veces_buscada": 0,
+    "veces_buscada": 1,
     "veces_resuelta": 0,
     "last_used": null,
     "creada_en": "2026-11-24 13:27:50",
@@ -27693,6 +27693,32 @@
     "tags": [
       "git",
       "gameivp"
+    ]
+  },
+  {
+    "id": 1063,
+    "titulo": "[GameIVP] Generador FLUX: TypeError NoneType al generar un animal con en=None (croma)",
+    "problema": "tools/generador_local/generar_animales.py --grupo tripulantes se cae al llegar al toro con «TypeError: can only concatenate str (not \"NoneType\") to str» en croma(): texto = (a['nombre'] + ' ' + a.get('en', '')).lower(). Los 12 retratos anteriores sí se generan.",
+    "solucion": "Causa: las especies reales se declaran con en=None (usan el prompt de animales_en.INGLES). dict.get('en', '') solo devuelve el valor por defecto si la clave NO existe; si existe con valor None, devuelve None. Arreglo: (a.get('en') or '') en croma(). Volver a lanzar el grupo: generar_o_reanudar salta los que ya existen y solo genera el que faltaba. Lección general en Python: usar `d.get(k) or ''` cuando la clave puede existir con None.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-11 15:41:29",
+    "actualizada_en": "2026-12-11 15:41:29",
+    "hash": "c53ab3db11cbfa6792af8701",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "gameivp",
+      "python",
+      "generador",
+      "flux"
     ]
   }
 ]
