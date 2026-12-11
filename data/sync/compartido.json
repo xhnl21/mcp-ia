@@ -27566,5 +27566,57 @@
       "espanol",
       "genero"
     ]
+  },
+  {
+    "id": 1058,
+    "titulo": "[GameIVP] tools/mazmorra_arte.py pisa los jefes FLUX al generar un ícono del mapa",
+    "problema": "Al correr tools/mazmorra_arte.py para agregar un ícono nuevo del mapa (mina_mapa.png), git status muestra modificados los 7 jefes public/assets/tierra/combate/jefe-*.png: el script los vuelve a dibujar en vector y reemplaza el arte FLUX que se aplicó después.",
+    "solucion": "Causa: el script regenera todo (salas, cofres, jefes, íconos del mapa) en cada corrida, y los jefes ya no vienen de él. Arreglo: después de correrlo, `git checkout -- public/assets/tierra/combate/` y revisar `git status` para quedarse solo con el archivo nuevo. Regla: tras cualquier script de arte que regenera grupos, revisar git status antes del commit (misma trampa que aplicar_animales con el grupo terreno).",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-11 12:26:34",
+    "actualizada_en": "2026-12-11 12:26:34",
+    "hash": "ba0d4ce8f6d11591cd0954fb",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "gameivp",
+      "python",
+      "arte",
+      "assets"
+    ]
+  },
+  {
+    "id": 1059,
+    "titulo": "[GameIVP] Una mina del mapa no se puede usar: el HUD muestra el pueblo de al lado",
+    "problema": "En TierraScene, parado sobre la mina (p. ej. Reserva de Imataca), la tarjeta del lugar muestra otro lugar (c-tto-1) y no aparece el botón «Extraer». Cypress: expected '.ht-lugar' to contain 'Imataca'. Pasaba con 6 de 16 minas.",
+    "solucion": "Causa: casillaLugar solo evita las casillas ocupadas, pero lugarCercano usa radio 1.2 (d² ≤ 1.44), que incluye las 4 casillas vecinas; un pueblo pegado a la mina gana en enviarHud. Arreglo en src/game/data/exploracionTierra.ts: ubicar MINAS_EN_MAPA con un set `conBorde` que tiene cada casilla tomada y sus 4 vecinas (y agregar las de cada mina al ubicarla). Prueba en tests/unit/minasTierra.spec.ts: para cada mina, lugarCercano(m) es undefined y minaCercana(m) es ella.",
+    "categorias_id": 2,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-11 12:26:34",
+    "actualizada_en": "2026-12-11 12:26:34",
+    "hash": "c5e703cfd9d6cccb0b51bbb3",
+    "reemplaza": "",
+    "categoria": "runtime",
+    "tags": [
+      "gameivp",
+      "phaser",
+      "typescript",
+      "mapa"
+    ]
   }
 ]
