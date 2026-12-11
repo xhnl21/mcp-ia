@@ -27618,5 +27618,81 @@
       "typescript",
       "mapa"
     ]
+  },
+  {
+    "id": 1060,
+    "titulo": "[GameIVP] Al volver de una cinemática el panel de la estación no reaparece",
+    "problema": "Tras lanzar CinematicaScene desde la estación (EstacionScene dormida) y terminarla, la estación se ve pero el panel HTML (data-test=\"panel-estacion\") no aparece. Cypress: Expected to find element [data-test=\"panel-estacion\"], but never found it.",
+    "solucion": "Causa: PhaserContainer.ts pone estacion.value = null en cualquier evento 'modo' distinto de 'estacion' (al empezar la cinemática se emite 'cinematica'). Volver a emitir 'modo' = 'estacion' no basta, porque el panel necesita también los datos del evento 'estacion' (maxMundo, sistema), que solo manda mostrarConsola(). Arreglo: antes del launch, guardar `const panelEstacion = estacion.value` y en `e.game.events.once('cinematica:fin', () => { estacion.value = panelEstacion; refrescarNave() })`.",
+    "categorias_id": 4,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-11 14:29:14",
+    "actualizada_en": "2026-12-11 14:29:14",
+    "hash": "22d6ebd47efb9c014107d898",
+    "reemplaza": "",
+    "categoria": "estado",
+    "tags": [
+      "gameivp",
+      "phaser",
+      "vue",
+      "escenas"
+    ]
+  },
+  {
+    "id": 1061,
+    "titulo": "[GameIVP] Phaser time.delayedCall no se dispara mientras la escena duerme",
+    "problema": "Una cola de cinemáticas en TierraScene usaba this.time.delayedCall al recibir 'cinematica:fin'. Si Astro estaba en CiudadScene o InteriorScene (TierraScene dormida), la siguiente cinemática nunca empezaba.",
+    "solucion": "Causa: el reloj de una escena dormida (scene.sleep) no avanza, así que sus delayedCall quedan en pausa hasta que se despierte. Arreglo: para lo que tiene que ocurrir aunque la escena duerma, usar setTimeout del navegador (o el reloj de la escena activa); this.scene.launch/sleep sí funcionan desde una escena dormida.",
+    "categorias_id": 2,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-11 14:29:14",
+    "actualizada_en": "2026-12-11 14:29:14",
+    "hash": "505f37753e73cc3140a70f41",
+    "reemplaza": "",
+    "categoria": "runtime",
+    "tags": [
+      "gameivp",
+      "phaser",
+      "escenas",
+      "timers"
+    ]
+  },
+  {
+    "id": 1062,
+    "titulo": "[GameIVP] git add con una ruta ignorada no agrega nada y el commit sale vacío",
+    "problema": "`git add src ... tests/e2e/screenshots/x && git commit` respondió «The following paths are ignored by one of your .gitignore files» y el commit no se hizo (git log seguía en el commit anterior).",
+    "solucion": "Causa: si una de las rutas de git add está ignorada, git add termina con error y no agrega ninguna de las demás; el `&&` corta el commit. Arreglo: no incluir rutas ignoradas (las capturas de Cypress en tests/e2e/screenshots están en .gitignore) y revisar con git log -1 después del commit.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-11 14:29:14",
+    "actualizada_en": "2026-12-11 14:29:14",
+    "hash": "54e0e41246ecc43b23dafa5b",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "git",
+      "gameivp"
+    ]
   }
 ]
