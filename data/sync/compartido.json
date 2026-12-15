@@ -28213,7 +28213,7 @@
     "id": 1082,
     "titulo": "[estilo_neutral] Web App de Apps Script de producción responde 403 «Access Denied – You need access» a todos",
     "problema": "La URL /exec de producción (AKfycby6Jg1o…) devolvía 403 con la página «Access Denied / You need access» en POST y GET anónimos. En la app de clientes salía «No pudimos conectarnos…» (al restaurar la sesión) y «No pudimos iniciar sesión con Google»; la app del personal usa la misma URL. La implementación seguía con acceso «Cualquiera» y ejecutar como el dueño; la de test (sin vincular a GCP) funcionaba.",
-    "solucion": "Causa probable: el 4/12 el script se vinculó al proyecto GCP estándar `estilo-neutral` (para clasp run-function, ver «clasp run-function falla con … NOT_FOUND»). Con executeAs USER_DEPLOYING la autorización del dueño dejó de valer y la Web App rechazó a todos. Arreglo que funcionó: 1) en el editor ejecutar una función (p. ej. doGet) y aceptar la autorización; 2) Implementar → Gestionar implementaciones → lápiz → Implementar de nuevo la implementación existente (la URL no cambia). Justo después de autorizar la URL siguió en 403 unos minutos y pasó a 302 después de volver a implementar; no está comprobado si volver a implementar hacía falta o si fue una demora en aplicarse la autorización. Comprobación: `curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{\"action\":\"version_app\",\"app\":\"cliente\"}' <URL>` da 302 (y el eco 200 con status success), no 403. Para que no se repita, revisar que la pantalla de consentimiento de `estilo-neutral` esté en Producción (en Testing la autorización caduca a los 7 días).",
+    "solucion": "Causa: el 4/12 el script se vinculó al proyecto GCP estándar `estilo-neutral` (para clasp run-function, ver «clasp run-function falla con … NOT_FOUND»). La pantalla de consentimiento de ese proyecto estaba en «Prueba» (Testing): Google anula a los 7 días la autorización de los usuarios de prueba, y con executeAs USER_DEPLOYING la Web App perdió el permiso del dueño y rechazó a todos (desplegado el 4/12, caída ~11/12). Arreglo inmediato: 1) en el editor ejecutar una función (p. ej. doGet) y aceptar la autorización; 2) Implementar → Gestionar implementaciones → lápiz → Implementar de nuevo la implementación existente (la URL no cambia). Justo después de autorizar siguió en 403 unos minutos y pasó a 302 después de volver a implementar; no está comprobado si volver a implementar hacía falta. Arreglo definitivo: Google Auth Platform del proyecto GCP → Información de la marca (nombre, correo de asistencia y del desarrollador) → Público → Publicar app (Producción); después volver a autorizar el script. Comprobación: `curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{\"action\":\"version_app\",\"app\":\"cliente\"}' <URL>` da 302 (eco 200, status success), no 403. Regla: antes de vincular un Apps Script de producción a un proyecto GCP estándar, publicar su pantalla de consentimiento.",
     "categorias_id": 9,
     "url": null,
     "fuente": "manual",
@@ -28224,9 +28224,9 @@
     "veces_resuelta": 0,
     "last_used": null,
     "creada_en": "2026-12-15 19:07:15",
-    "actualizada_en": "2026-12-15 19:07:27",
-    "hash": "c0f354e45edf4bd4fa5c4f9f",
-    "reemplaza": "9c4f92a25f62a5a040d999e8",
+    "actualizada_en": "2026-12-15 19:08:44",
+    "hash": "97c37386222d7d1cd6a97dc1",
+    "reemplaza": "9c4f92a25f62a5a040d999e8 c0f354e45edf4bd4fa5c4f9f",
     "categoria": "plataforma",
     "tags": [
       "403",
@@ -28235,6 +28235,61 @@
       "google-cloud",
       "clasp",
       "estilo_neutral_cliente"
+    ]
+  },
+  {
+    "id": 1083,
+    "titulo": "[estilo_neutral_cliente] Clientes no pueden entrar con Google: «No pudimos iniciar sesión con Google. Probá de nuevo.»",
+    "problema": "En la app de clientes (com.estiloneutral.cliente), al tocar «Continuar con Google» los clientes veían «No pudimos iniciar sesión con Google. Probá de nuevo.» (catch genérico de AccesoCubit.entrarConGoogle, no un ClienteApiException del servidor). El desarrollador sí podía entrar. El error no llega al servidor porque cliente_registrar_error exige sesión.",
+    "solucion": "Causa: la pantalla de consentimiento (Google Auth Platform) del proyecto GCP de las credenciales Android (gmp-demo-project-093718520) estaba en «Prueba» con solo 3 usuarios de prueba: cualquier otra cuenta de Google es rechazada (access_denied) y google_sign_in lanza una excepción. La SHA-1 de la credencial «Cliente - Prod Release» coincidía con el APK (comprobar con `apksigner verify --print-certs` sobre el APK sacado con `adb shell pm path` + `adb pull`). Arreglo: Información de la marca (nombre, correos, página principal, privacidad y términos en https://estilo-neutral.web.app, dominio autorizado estilo-neutral.web.app, SIN logo para no exigir verificación) → Público → Publicar app. Con alcances email/profile no exige verificación. Comprobado el 15/12/2026 en un Redmi: entra con Google y carga Mis facturas. Pendiente que lo confirme un cliente con una cuenta que no estaba entre los usuarios de prueba.",
+    "categorias_id": 9,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-15 19:38:06",
+    "actualizada_en": "2026-12-15 19:38:06",
+    "hash": "57e158f168c05029080aada6",
+    "reemplaza": "",
+    "categoria": "plataforma",
+    "tags": [
+      "flutter",
+      "google-cloud",
+      "oauth",
+      "google-sign-in",
+      "estilo_neutral_cliente"
+    ]
+  },
+  {
+    "id": 1084,
+    "titulo": "[zas] Error 409 de negocio (max_branches_reached) se muestra como «El servidor está experimentando problemas técnicos»",
+    "problema": "Al activar una sucursal (PUT /branches/:id) el backend responde 409 {error: max_branches_reached, message: ..., details}, pero la app muestra «Error: El servidor está experimentando problemas técnicos. Por favor, intenta más tarde.» aunque el código ya estaba en ErrorMessageTranslator.allowedCodes.",
+    "solucion": "Causa: HttpRequestExecutor devuelve el 409 como mapa; el datasource (BranchRemoteDataSource) lanza ServerException con ese texto, y ErrorMessageTranslator._translateTyped convierte TODO ServerException en serverMessage, perdiendo el mensaje. Arreglo: nueva BusinessException (lib/config/errors/exceptions.dart) que el traductor devuelve tal cual (`if (error is BusinessException) return error.message;` antes de ServerException). En el datasource, helper _backendError(response, fallback): si ErrorMessageTranslator.userVisibleMessage(response) != null lanza BusinessException(texto), si no ServerException. El texto de max_branches_reached se agregó en allowedCodes/_maxBranchesMessage (usa details.max_branches). Prueba: test/infrastructure/datasources/geolocation/branch_remote_data_source_test.dart. Otros datasources que envuelven respuestas de error en ServerException tienen el mismo problema.",
+    "categorias_id": 2,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-15 20:27:34",
+    "actualizada_en": "2026-12-15 20:27:34",
+    "hash": "47fc1d4e5c9d7fa66a0aafe8",
+    "reemplaza": "",
+    "categoria": "runtime",
+    "tags": [
+      "flutter",
+      "zas",
+      "errores",
+      "serverexception",
+      "errormessagetranslator",
+      "409"
     ]
   }
 ]
