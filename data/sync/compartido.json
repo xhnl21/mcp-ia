@@ -28291,5 +28291,32 @@
       "errormessagetranslator",
       "409"
     ]
+  },
+  {
+    "id": 1085,
+    "titulo": "[GameIVP] Stitch generate_screen_from_text: «The caller does not have permission»; interiores con FLUX en su lugar",
+    "problema": "Al pedir un interior nuevo a Stitch (MCP generate_screen_from_text) responde «The caller does not have permission», tanto en el proyecto viejo («Interiores de la ciudad») como en uno recién creado con create_project. list_projects y create_project sí funcionan.",
+    "solucion": "No se pudo arreglar el permiso desde el agente. Alternativa que funcionó: generar el interior con el FLUX local en modo edición, pasando interiores del juego como referencia de estilo: `mflux-generate-flux2-edit --model ar9av/FLUX.2-klein-4B-mflux-4bit --base-model flux2-klein-4b --image-paths ref_iglesia.png ref_escuela.png --width 768 --height 1376 --steps 4 --low-ram` (refs: public/assets/tierra/interiores/*.webp pasadas a PNG). En el prompt: «same 16-bit JRPG pixel art style, palette and top-down 3/4 camera as the reference rooms, entrance at the bottom center, no people, no text». Sale con la misma fachada que los de Stitch (sirve marco(0.41, 0.6) de data/interiores.ts). Se guarda en arte/vistas/stitch/interiores/<id>.img y se pasa a webp quality 84. Tarda ~2 min por imagen.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-15 20:52:25",
+    "actualizada_en": "2026-12-15 20:52:25",
+    "hash": "30ee9ca312188ebc6ae86abb",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "gameivp",
+      "arte",
+      "stitch",
+      "mflux",
+      "flux"
+    ]
   }
 ]
