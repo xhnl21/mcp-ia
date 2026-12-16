@@ -28427,5 +28427,32 @@
       "pinning",
       "certificados"
     ]
+  },
+  {
+    "id": 1090,
+    "titulo": "[GameIVP] Un campo nuevo de LugarTierra no llega al HUD: enviarHud copia el lugar campo por campo",
+    "problema": "Se agregó marino?: boolean a LugarTierra (el laboratorio submarino) y HudTierra.enMazmorra lo usa para mostrar «Entrar» desde el barco, pero en el juego el botón [data-accion=\"entrar-mazmorra\"] nunca aparece (Cypress: «Expected to find element ... but never found it»). La prueba unitaria del HUD pasaba porque arma los datos a mano.",
+    "solucion": "Causa: TierraScene.enviarHud no pasa el lugar entero, sino { id, nombre, pais, tipo }, y el campo nuevo se pierde. Arreglo: agregarlo ahí (lugar: { ..., tipo: l.tipo, ...(l.marino ? { marino: true } : {}) }) y al tipo HudTierraDatos['lugar']. Regla: al agregar un campo que lea el HUD, revisar enviarHud y probarlo con Cypress, no solo con la prueba unitaria del componente.",
+    "categorias_id": 4,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-16 18:57:33",
+    "actualizada_en": "2026-12-16 18:57:33",
+    "hash": "3f6f6b0550b63d109b9678fa",
+    "reemplaza": "",
+    "categoria": "estado",
+    "tags": [
+      "gameivp",
+      "phaser",
+      "vue",
+      "hud",
+      "cypress"
+    ]
   }
 ]
