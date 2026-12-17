@@ -28849,5 +28849,31 @@
       "arte",
       "webp"
     ]
+  },
+  {
+    "id": 1106,
+    "titulo": "[GameIVP] El botón del planeta 101 nunca aparece: maxMundo se limita a 100",
+    "problema": "Al vencer el jefe del mundo 100 de Kepler no aparece en la estación el botón «Planeta 101» ni se lanza su cinemática. planeta101Abierto(maxMundo) pedía maxMundo > TOTAL_MUNDOS (100), pero HeroStats.completarMundo y la carga de la partida hacen Math.min(TOTAL_MUNDOS, …), así que maxMundo nunca pasa de 100. La prueba e2e lo escondía porque ponía maxMundo = 101 a mano.",
+    "solucion": "Causa: la condición dependía de un valor que el modelo nunca alcanza. Arreglo: planeta101Abierto(maxEspecial) => maxEspecial >= TOTAL_ESPECIALES (10), porque el jefe del mundo 100 abre la décima caverna (completarMundo: mundo % 10 === 0 → maxEspecial = mundo / 10), y las partidas viejas ya lo tienen guardado. Se cambiaron EstacionScene, PanelEstacion (prop maxEspecial que le pasa PhaserContainer) y las pruebas. Se agregó una prueba unitaria con el flujo real: new HeroStats(), mundo 100, completarMundo() → maxMundo 100 y planeta abierto. Lección: en las pruebas e2e no forzar un estado que el juego no puede producir; preparar el estado con la misma operación del juego.",
+    "categorias_id": 4,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-17 17:50:19",
+    "actualizada_en": "2026-12-17 17:50:19",
+    "hash": "d0059e0956bbf033324f6537",
+    "reemplaza": "",
+    "categoria": "estado",
+    "tags": [
+      "gameivp",
+      "phaser",
+      "progreso",
+      "pruebas-e2e"
+    ]
   }
 ]
