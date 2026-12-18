@@ -29010,5 +29010,32 @@
       "login",
       "errormessagetranslator"
     ]
+  },
+  {
+    "id": 1112,
+    "titulo": "[GameIVP] firebase deploy de reglas: 403 The caller does not have permission",
+    "problema": "`firebase deploy --only firestore:rules --project gameivp-furion` falla en «checking firestore.rules for compilation errors» con: Request to https://firebaserules.googleapis.com/v1/projects/gameivp-furion:test had HTTP Error: 403, The caller does not have permission.",
+    "solucion": "Causa: la cuenta activa de la CLI (`firebase login:list`) es otra cuenta (innovodevsapp) que no tiene acceso al proyecto; el dueño es la otra cuenta guardada. Comprobar con `firebase projects:list --account <cuenta>`. Arreglo sin cambiar la cuenta por defecto: agregar `--account <cuenta-dueña>` al comando: `firebase deploy --only firestore:rules --project gameivp-furion --account <cuenta-dueña>`.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-18 15:53:23",
+    "actualizada_en": "2026-12-18 15:53:23",
+    "hash": "b96769fc983ca2d9006acfa9",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "permisos",
+      "firebase",
+      "gameivp",
+      "firestore",
+      "cli"
+    ]
   }
 ]
