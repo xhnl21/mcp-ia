@@ -29869,5 +29869,32 @@
       "mflux",
       "flux2"
     ]
+  },
+  {
+    "id": 1144,
+    "titulo": "[GameIVP] Sprites de FLUX con fondo magenta: queda la sombra bajo los pies o un marco de manchas",
+    "problema": "Al quitar el fondo croma magenta de los sprites generados con FLUX.2 Klein (mflux), en algunos cuadros quedaba una sombra oscura bajo los pies, y en otro un marco de manchas oscuras alrededor de la figura. El filtro era (r>150)&(b>150)&(g<140)&(|r-b|<90).",
+    "solucion": "Causa: el modelo no pinta siempre el mismo magenta. Dibuja la sombra en magenta oscuro, p. ej. (119,37,98) o (170,40,135), y a veces el fondo sale rosa fuerte, (250,40,170), con |r-b| ≈ 80. Los umbrales fijos de brillo no los toman.\nArreglo: detectar el tono, no el brillo: fondo = (g*1.6 < min(r,b)) & (min(r,b) > 70) & (|r-b| < 115). No toca la piel (g alto), el rojo de la ropa (b bajo) ni las mejillas.\nDespués de bajar a 80×96 con LANCZOS, umbralizar el alfa (>140). Los bordes que quedan rosados se pintan del color del contorno.\nScript de armado: tools/generador_local/salidas/furion_ropa (hojas furion8_nino / furion8_calle).",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-22 19:40:57",
+    "actualizada_en": "2026-12-22 19:40:57",
+    "hash": "7097478d6484e0d93f66958d",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "gameivp",
+      "pixel-art",
+      "mflux",
+      "croma",
+      "flux2"
+    ]
   }
 ]
