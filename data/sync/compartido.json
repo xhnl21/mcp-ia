@@ -29842,5 +29842,32 @@
       "hud",
       "ajustes"
     ]
+  },
+  {
+    "id": 1143,
+    "titulo": "[GameIVP] Furion sale con traje de astronauta de niño en Guacara (mapa y panel del grupo)",
+    "problema": "Al empezar una partida nueva, Furion (niño en Guacara, con la estación cerrada) aparecía con el traje espacial en el mapa, la ciudad, los interiores y los combates. En el panel «Grupo» se veía el emoji 🧑‍🚀 como su cara.",
+    "solucion": "Causa: había una sola hoja de Furion en la Tierra ('tierra-furion8' y 'tierra-furion-camina', con el traje), fija en 7 escenas. Además, grupoTierra.vistaGrupo ponía cara '🧑‍🚀' a Furion.\nArreglo:\n1) data/historiaTierra.ts: aspectoFurion(g) devuelve 'nino' mientras infancia <= el índice del capítulo 'armas', 'calle' mientras estacionCerrada y 'traje' después. retratoFurion(g) da furion-nino.png, furion-adulto.png o furion.png.\n2) src/game/FurionTierra.ts: cargarFurionTierra(scene) carga en el preload las hojas de las tres etapas (furion8{,_nino,_calle}.png y su _camina). furionTierra(hero) da las claves {quieto, camina}; las escenas reemplazan las claves fijas por esta función, así cambia de ropa sin recargar.\n3) vistaGrupo agrega retrato a Furion; PanelGrupoTierra y MunecoEquipo muestran un <img> en vez del emoji.\nHojas: FLUX.2 Klein edit (mflux), con cada pose del traje ampliada como única referencia y la ropa descrita en el texto. Si se pasa también el retrato, el modelo copia la pose de frente. Para la espalda hay que pedir «BACK VIEW … face NOT visible». Las direcciones de la derecha se hacen en espejo. La caminata se arma con furion_caminata_tierra.paso.",
+    "categorias_id": 2,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2026-12-22 18:50:07",
+    "actualizada_en": "2026-12-22 18:50:07",
+    "hash": "54877912f249d7bbf1949498",
+    "reemplaza": "",
+    "categoria": "runtime",
+    "tags": [
+      "gameivp",
+      "phaser",
+      "sprites",
+      "mflux",
+      "flux2"
+    ]
   }
 ]
