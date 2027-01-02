@@ -31936,5 +31936,56 @@
       "esm",
       "mjs"
     ]
+  },
+  {
+    "id": 1219,
+    "titulo": "[plugins] pre-commit común bloquea .env.example por patrón \\.env\\..*: usar env.example",
+    "problema": "El hook común .githooks/pre-commit (Gate 1) bloquea el commit de una plantilla .env.example porque FORBIDDEN_FILES_PATTERN contiene '\\.env\\..*'.",
+    "solucion": "Causa: la expresión regular '(\\.env|\\.env\\..*)$' en .githooks/pre-commit coincide también con .env.example. Arreglo: nombrar la plantilla sin punto inicial (env.example) para que pase el Gate 1 sin modificar el hook común ni debilitar el bloqueo sobre .env y .env.*.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2027-01-02 00:02:53",
+    "actualizada_en": "2027-01-02 00:02:53",
+    "hash": "cda5d95f68c7dc9723228c13",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "plugins",
+      "env",
+      "pre-commit",
+      "githooks"
+    ]
+  },
+  {
+    "id": 1220,
+    "titulo": "[plugins] clippy 1.101 rechaza chunks_exact(N) constante: usar as_chunks::<N>().0",
+    "problema": "Error de clippy en Rust 1.101 con -D warnings: 'using chunks_exact with a constant chunk size' (clippy::chunks_exact_to_as_chunks) al usar slice.chunks_exact(64).",
+    "solucion": "Causa: Rust 1.101 habilitó por defecto el lint clippy::chunks_exact_to_as_chunks para tamaños constantes conocidos en tiempo de compilación. Arreglo: reemplazar slice.chunks_exact(N) por slice.as_chunks::<N>().0 (devuelve slices de longitud fija [T; N] sin comprobar longitud en runtime).",
+    "categorias_id": 1,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2027-01-02 03:21:53",
+    "actualizada_en": "2027-01-02 03:21:53",
+    "hash": "81241f8081e6e4c835c4e95b",
+    "reemplaza": "",
+    "categoria": "compilacion",
+    "tags": [
+      "plugins",
+      "rust",
+      "clippy"
+    ]
   }
 ]
