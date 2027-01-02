@@ -32013,5 +32013,31 @@
       "sincronizar",
       "bat"
     ]
+  },
+  {
+    "id": 1222,
+    "titulo": "[plugins] contains('L-001') coincide falsamente con 'PL-001' al filtrar lecciones compartidas",
+    "problema": "Al excluir lecciones ya presentes en LECCIONES_AGENTES.md usando local_lessons.contains(code), un código corto como 'L-001' coincide erróneamente como subcadena de 'PL-001' y descarta la lección compartida.",
+    "solucion": "Causa: búsqueda por subcadena simple sin comprobar límites de identificador. Arreglo: validar en contains_lesson_code que el carácter inmediatamente anterior y posterior al código no sean alfanuméricos ASCII (en tools/kit-agentes/src/main.rs), con prueba unitaria cubriendo L-001 vs PL-001.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2027-01-02 03:30:29",
+    "actualizada_en": "2027-01-02 03:30:29",
+    "hash": "8dbe37acad4349ae139ffc89",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "mcp-ia",
+      "kit-agentes",
+      "plugins",
+      "rust"
+    ]
   }
 ]
