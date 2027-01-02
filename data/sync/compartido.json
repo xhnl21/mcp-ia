@@ -31987,5 +31987,31 @@
       "rust",
       "clippy"
     ]
+  },
+  {
+    "id": 1221,
+    "titulo": "[mcp-ia] sincronizar.bat falla en 'del' por barras '/' y deja _remoto.json en Windows",
+    "problema": "Al ejecutar C:\\Users\\user\\mcp-ia\\scripts\\sincronizar.bat en Windows aparece 'El formato del parámetro no es correcto: \"sync\"' y el archivo temporal data/sync/_remoto.json queda sin seguimiento en git.",
+    "solucion": "Causa: sincronizar.bat declaraba set REMOTO=data/sync/_remoto.json con barras '/' y cmd.exe interpreta '/sync' como modificador al ejecutar 'del %REMOTO%'. Arreglo: usar barras invertidas en REMOTO (set REMOTO=data\\sync\\_remoto.json) y borrar con 'if exist \"%REMOTO%\" del /f /q \"%REMOTO%\"', manteniendo ARCHIVO con '/' para git show origin/%RAMA%:%ARCHIVO%.",
+    "categorias_id": null,
+    "url": null,
+    "fuente": "manual",
+    "lenguaje": "dart",
+    "framework": "flutter",
+    "veces_usada": 0,
+    "veces_buscada": 0,
+    "veces_resuelta": 0,
+    "last_used": null,
+    "creada_en": "2027-01-02 03:29:22",
+    "actualizada_en": "2027-01-02 03:29:22",
+    "hash": "823d7d4e24e973b164c44895",
+    "reemplaza": "",
+    "categoria": null,
+    "tags": [
+      "mcp-ia",
+      "windows",
+      "sincronizar",
+      "bat"
+    ]
   }
 ]
