@@ -11,7 +11,7 @@ set PYTHONIOENCODING=utf-8
 cd /d "%~dp0.."
 
 set ARCHIVO=data/sync/compartido.json
-set REMOTO=data/sync/_remoto.json
+set REMOTO=data\sync\_remoto.json
 
 for /f %%i in ('git status --porcelain -- %ARCHIVO%') do (
   echo ERROR: %ARCHIVO% tiene cambios sin commit. Haz commit o descartalos antes.
@@ -26,8 +26,8 @@ git cat-file -e origin/%RAMA%:%ARCHIVO% 2>nul
 if not errorlevel 1 (
   git show origin/%RAMA%:%ARCHIVO% > %REMOTO%
   echo Importando el compartido.json remoto a la base local...
-  py -3 scripts\sync.py bajar %REMOTO% || exit /b 1
-  del %REMOTO%
+  py -3 scripts\sync.py bajar "%REMOTO%" || exit /b 1
+  if exist "%REMOTO%" del /f /q "%REMOTO%"
 )
 
 echo git pull --ff-only...
